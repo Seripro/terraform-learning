@@ -30,3 +30,12 @@ resource "aws_security_group_rule" "https" {
   protocol = "tcp"
   cidr_blocks = ["193.186.4.171/32"]
 }
+
+resource "aws_security_group_rule" "outbound" {
+  security_group_id = aws_security_group.ec2.id
+  type = "egress"
+  from_port = 0
+  to_port = 0
+  protocol = "-1"
+  cidr_blocks = ["0.0.0.0/0"]
+}
