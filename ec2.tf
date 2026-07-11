@@ -81,3 +81,8 @@ resource "aws_instance" "ec2" {
     Name = "my-ec2-iac"
   }
 }
+
+resource "aws_eip" "eip" {
+  instance = aws_instance.ec2.id
+  domain = "vpc"
+}
