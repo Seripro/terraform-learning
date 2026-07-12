@@ -10,7 +10,7 @@ resource "aws_security_group_rule" "ssh" {
   from_port = 22
   to_port = 22
   protocol = "tcp"
-  cidr_blocks = ["193.186.4.171/32"]
+  cidr_blocks = ["101.111.65.97/32"]
 }
 
 resource "aws_security_group_rule" "http" {
@@ -80,6 +80,24 @@ resource "aws_instance" "ec2" {
   tags = {
     Name = "my-ec2-iac"
   }
+#   user_data = <<-EOF
+# sudo dnf update -y
+# sudo dnf install -y docker
+# sudo systemctl start docker
+# sudo usermod -aG docker ec2-user
+# sudo dnf install -y git
+# DOCKER_CONFIG=${DOCKER_CONFIG:-$HOME/.docker}
+# mkdir -p $DOCKER_CONFIG/cli-plugins
+# curl -SL https://github.com/docker/compose/releases/download/v2.4.1/docker-compose-linux-x86_64 -o $DOCKER_CONFIG/cli-plugins/docker-compose
+# chmod +x $DOCKER_CONFIG/cli-plugins/docker-compose
+# git clone git@github.com:Seripro/study-record-app5.git
+# cd study-record-app5
+# sudo chmod 666 /var/run/docker.sock
+# docker compose up -d
+# sudo dnf install -y nginx
+# sudo systemctl start nginx
+
+#   EOF
 }
 
 resource "aws_eip" "eip" {
